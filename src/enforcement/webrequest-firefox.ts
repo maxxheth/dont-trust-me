@@ -67,7 +67,7 @@ function isHtml(contentType: string | undefined): boolean {
   return t.startsWith('text/html') || t.startsWith('application/xhtml+xml')
 }
 
-function handle(d: chrome.webRequest.WebResponseHeadersDetails, settings: Settings): chrome.webRequest.BlockingResponse | undefined {
+function handle(d: chrome.webRequest.OnHeadersReceivedDetails, settings: Settings): chrome.webRequest.BlockingResponse | undefined {
   // Always grade (feeds tab-state / badge), even for responses we never gate.
   const report = observeResponse({
     tabId: d.tabId,
